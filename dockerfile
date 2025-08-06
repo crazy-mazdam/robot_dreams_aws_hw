@@ -1,14 +1,14 @@
-# Use a slim Python base image
+# Use lightweight Python base
 FROM python:3.10-slim
 
-# Set working directory inside container
+# Set working directory
 WORKDIR /app
 
-# Copy your training script and requirements into the container
+# Copy files into container
 COPY . .
 
 # Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Define the command to run your script
-ENTRYPOINT ["python", "train.py"]
+# Run training
+ENTRYPOINT ["python", "test_ml_script.py"]
